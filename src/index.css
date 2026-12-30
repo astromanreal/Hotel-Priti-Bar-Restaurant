@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Warm Charcoal Scale */
+  --color-charcoal-950: #151210;
+  --color-charcoal-900: #1d1916;
+  --color-charcoal-800: #27221e;
+  --color-charcoal-700: #362f29;
+  --color-charcoal-600: #4c433b;
+
+  /* Cream & Parchment Scale */
+  --color-cream-50: #fcf9f4;
+  --color-cream-100: #f6efe4;
+  --color-cream-200: #ebdfd0;
+  --color-cream-300: #dccab5;
+
+  /* Warm Amber & Subtle Terracotta Accents */
+  --color-amber-warm-400: #e5a952;
+  --color-amber-warm-500: #c9862d;
+  --color-amber-warm-600: #a5691a;
+  --color-terracotta-400: #c86d52;
+  --color-terracotta-500: #a95138;
+  --color-terracotta-600: #8c3f2a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: #241e1a;
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    background-color: var(--color-charcoal-950);
+    color: #f3ece1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-warm-500);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth theme surface transition */
+.theme-transition {
+  transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle scrollbar for horizontal filter bars on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

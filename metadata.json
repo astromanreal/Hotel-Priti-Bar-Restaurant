@@ -1,0 +1,6 @@
+{
+  "name": "Hotel Priti Bar & Restaurant",
+  "description": "Welcoming Goan dining and bar experience at 15.3759854, 73.8822621 featuring coastal seafood, tandoor, biryanis, bar bites, mocktails, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
